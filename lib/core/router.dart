@@ -11,6 +11,7 @@ import '../features/dictionaries/dictionaries_screen.dart';
 import '../features/incidents/incident_screen.dart';
 import '../features/incidents/incidents_screen.dart';
 import '../features/incidents/new_incident_screen.dart';
+import '../features/notifications/notifications_screen.dart';
 import '../features/operators/operator_screen.dart';
 import '../features/operators/operators_screen.dart';
 import '../features/permits/permits_screen.dart';
@@ -33,7 +34,7 @@ class _AuthRefresh extends ChangeNotifier {
 }
 
 /// Screens only administrators may open; everyone else is sent to /account.
-const _adminOnly = ['/users', '/audit'];
+const _adminOnly = ['/users', '/audit', '/account/notifications'];
 
 final routerProvider = Provider<GoRouter>((ref) {
   final refresh = _AuthRefresh(ref);
@@ -54,7 +55,13 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, _, shell) => HomeShell(navigationShell: shell),
         branches: [
           StatefulShellBranch(
-            routes: [GoRoute(path: '/account', builder: (_, _) => const ProfileScreen())],
+            routes: [
+              GoRoute(
+                path: '/account',
+                builder: (_, _) => const ProfileScreen(),
+                routes: [GoRoute(path: 'notifications', builder: (_, _) => const NotificationsScreen())],
+              ),
+            ],
           ),
           StatefulShellBranch(
             routes: [GoRoute(path: '/users', builder: (_, _) => const UsersScreen())],

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../core/config.dart';
 import '../../core/models.dart';
@@ -101,6 +102,18 @@ class ProfileScreen extends ConsumerWidget {
               ],
             ),
           ),
+          if (user.role.isAdmin) ...[
+            const SizedBox(height: 16),
+            Card(
+              child: ListTile(
+                leading: const Icon(Icons.forward_to_inbox),
+                title: Text(tr('Powiadomienia e-mail')),
+                subtitle: Text(tr('Kto dostaje e-mail o nowym zgłoszeniu')),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => context.push('/account/notifications'),
+              ),
+            ),
+          ],
           const SizedBox(height: 16),
           Text(
             tr('API: {apiBaseUrl}', {'apiBaseUrl': AppConfig.apiBaseUrl}),

@@ -5,6 +5,7 @@ import '../features/auth/auth_controller.dart';
 import '../features/auth/auth_repository.dart';
 import '../features/dictionaries/dictionaries_repository.dart';
 import '../features/incidents/incidents_repository.dart';
+import '../features/notifications/notifications_repository.dart';
 import '../features/operators/operators_repository.dart';
 import '../features/permits/permits_repository.dart';
 import '../features/report/report_repository.dart';
@@ -53,6 +54,10 @@ final reportsRepositoryProvider = Provider<ReportsRepository>((ref) => ReportsRe
 
 final incidentsRepositoryProvider = Provider<IncidentsRepository>(
   (ref) => IncidentsRepository(ref.watch(apiClientProvider)),
+);
+
+final notificationsRepositoryProvider = Provider<NotificationsRepository>(
+  (ref) => NotificationsRepository(ref.watch(apiClientProvider)),
 );
 
 final auditRepositoryProvider = Provider<AuditRepository>((ref) => AuditRepository(ref.watch(apiClientProvider)));
